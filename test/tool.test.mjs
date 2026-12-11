@@ -541,6 +541,9 @@ test("R1 重试可见性：首次不合规重试后成功 → retries 字段、d
 
 	// deferContext 提示注入：成功路径默认注入 1 条 T07 行动指令，重试时追加 1 条提示。
 	assert.strictEqual(exec.deferredContexts.length, 2, "T07 行动指令 + 1 条重试提示");
+	const [actionContext, retryContext] = exec.deferredContexts;
+	assert.strictEqual(actionContext.source?.form, "all", "行动指令须声明 form=all（billion-context 规范）");
+	assert.strictEqual(retryContext.source?.form, "latest", "重试提示须声明 form=latest（billion-context 规范）");
 	const injectedText = exec.deferredContexts
 		.map((context) => context.content.map((block) => block.text).join("\n"))
 		.join("\n");
@@ -569,6 +572,7 @@ test("R1 零重试：首次即合规 → 无 deferContext 注入、retries 缺�
 	assert.strictEqual(result.attempts, 1);
 	assert.strictEqual(result.retries === undefined || result.retries.length === 0, true);
 	assert.strictEqual(exec.deferredContexts.length, 1, "零重试仅保留 T07 行动指令，不得注入重试提示");
+	assert.strictEqual(exec.deferredContexts[0].source?.form, "all", "行动指令须声明 form=all（billion-context 规范）");
 	assert.ok(
 		!exec.deferredContexts.some((context) =>
 			context.content.some((block) => /\[doc-review 重试提示\]/.test(block.text ?? ""))

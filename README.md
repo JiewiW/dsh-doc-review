@@ -50,7 +50,7 @@ dsh web --port <自定义端口> --patch (Resolve-Path <插件目录>\cordis.pat
 **方式 B：作为插件长期安装**：
 
 ```bash
-dsh plugin add github:JiewiW/dsh-doc-review#v0.3.7
+dsh plugin add github:JiewiW/dsh-doc-review#v0.3.8
 ```
 
 ## 判据与验收

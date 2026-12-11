@@ -2,6 +2,19 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 约定，版本号遵循语义化版本。
 
+## [0.3.8] - 2026-12-12
+
+### 修复
+
+- **deferContext 注入帧对齐 billion-context `source.form` 规范**：原先两类注入共用
+  一个未声明 `form` 的 source，会被压缩引擎按 `protected` 处理并持续充当屏障。
+  现按语义拆分：
+  - `ACTION_INSTRUCTION_SOURCE`（T07 行动指令，一次性催办）→ `form: "all"`；
+  - `RETRY_NOTICE_SOURCE`（重试提示，本次调用的状态快照）→ `form: "latest"`，
+    旧调用的重试记录可从 `tool/result` 的 `retries` 字段与归档重建，只保留最新一条。
+- `test/tool.test.mjs` 的 R1 重试用例新增两条 `source.form` 断言，零重试用例新增
+  行动指令 `form=all` 断言。
+
 ## [0.3.7] - 2026-11-27
 
 ### 修复
