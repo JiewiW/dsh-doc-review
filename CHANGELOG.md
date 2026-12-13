@@ -2,6 +2,19 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 约定，版本号遵循语义化版本。
 
+## [0.3.9] - 2026-12-13
+
+### 修复
+
+- **兼容 DSH 0.3.0-rc.1 内核**：`CommandDefinitionId` 改从 `@deepseek-ai/dsh-commands`
+  主入口导入。0.3.0 移除了 `./brand` 子路径导出，保留原写法会在插件激活阶段抛
+  `ERR_PACKAGE_PATH_NOT_EXPORTED`，内核随后整包跳过该插件；主入口在 0.2.2 与
+  0.3.0 都导出该类，因此改动本身向后兼容。
+- 五个 `@deepseek-ai` 子包对齐到 `0.3.0-rc.1`，`schemastery` 对齐到 `3.20.0`
+  （0.3.0 内核自带该版本），peer 范围改为 `>=0.3.0-rc.1 <0.4.0-0`。
+- 兼容性回归门禁由 `test/compat-022.test.mjs` 更新为 `test/compat-030.test.mjs`，
+  新增"主入口导出 `CommandDefinitionId`"断言，防止回退到 `/brand` 子路径。
+
 ## [0.3.8] - 2026-12-12
 
 ### 修复
