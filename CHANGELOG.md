@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 约定，版本号遵循语义化版本。
 
+## [0.3.10] - 2026-12-15
+
+### 变更
+
+- 全文把旧名 `billion-context` 更新为 `dsh-proactive-compaction`：变更记录、源码注释与测试断言同步，避免继续引用已更名插件。仅文档与注释变更，无功能改动。
+
 ## [0.3.9] - 2026-12-13
 
 ### 修复
@@ -19,7 +25,7 @@
 
 ### 修复
 
-- **deferContext 注入帧对齐 billion-context `source.form` 规范**：原先两类注入共用
+- **deferContext 注入帧对齐 dsh-proactive-compaction `source.form` 规范**：原先两类注入共用
   一个未声明 `form` 的 source，会被压缩引擎按 `protected` 处理并持续充当屏障。
   现按语义拆分：
   - `ACTION_INSTRUCTION_SOURCE`（T07 行动指令，一次性催办）→ `form: "all"`；
